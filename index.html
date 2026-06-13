@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Aurelia Journal — A personal travel journal documenting journeys, cultures, and stories from across Indonesia." />
+    <title>Aurelia Journal — Stories Collected Across Indonesia</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- AOS Animation Library -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Fraunces:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+        rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#F7F3EC',
+                        beige: '#E7D8C9',
+                        forest: '#36513F',
+                        brown: '#3A2C24',
+                        softwhite: '#FAFAF8',
+                        ink: '#2A1F18',
+                    },
+                    fontFamily: {
+                        display: ['"Playfair Display"', 'serif'],
+                        serif: ['"Fraunces"', 'serif'],
+                        editorial: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    letterSpacing: {
+                        widest: '0.25em',
+                        editorial: '0.18em',
+                    },
+                    boxShadow: {
+                        'soft': '0 2px 40px rgba(58, 44, 36, 0.06)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #F7F3EC;
+            color: #3A2C24;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* Editorial typography */
+        .heading-xl {
+            font-family: 'Playfair Display', serif;
+            font-weight: 500;
+            line-height: 0.95;
+            letter-spacing: -0.02em;
+        }
+
+        .heading-lg {
+            font-family: 'Playfair Display', serif;
+            font-weight: 500;
+            line-height: 1.05;
+            letter-spacing: -0.015em;
+        }
+
+        .heading-md {
+            font-family: 'Fraunces', serif;
+            font-weight: 400;
+            line-height: 1.15;
+        }
+
+        .eyebrow {
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            font-size: 0.72rem;
+        }
+
+        .label {
+            font-family: 'Inter', sans-serif;
+            font-weight: 400;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            font-size: 0.68rem;
+        }
+
+        .body-editorial {
+            font-family: 'Fraunces', serif;
+            font-weight: 300;
+            font-size: 1.0625rem;
+            line-height: 1.75;
+            color: #3A2C24;
+        }
+
+        /* Drop cap */
+        .drop-cap::first-letter {
+            font-family: 'Playfair Display', serif;
+            float: left;
+            font-size: 4.5rem;
+            line-height: 0.85;
+            padding: 0.3rem 0.6rem 0 0;
+            font-weight: 500;
+            color: #36513F;
+        }
+
+        /* Pull quote */
+        .pull-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-weight: 400;
+            line-height: 1.25;
+            color: #36513F;
+        }
+
+        /* Thin editorial rule */
+        .rule {
+            height: 1px;
+            background: rgba(58, 44, 36, 0.2);
+        }
+
+        .rule-dark {
+            height: 1px;
+            background: rgba(58, 44, 36, 0.35);
+        }
+
+        /* Image treatments */
+        .img-editorial {
+            transition: filter 0.8s ease, transform 1.2s ease;
+            filter: saturate(0.92) contrast(1.02);
+        }
+
+        .img-editorial:hover {
+            filter: saturate(1) contrast(1.05);
+            transform: scale(1.02);
+        }
+
+        .frame {
+            position: relative;
+        }
+
+        .frame::before {
+            content: '';
+            position: absolute;
+            inset: 8px;
+            border: 1px solid rgba(247, 243, 236, 0.5);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* Scroll indicator */
+        .scroll-indicator {
+            animation: scrollBounce 2.2s ease-in-out infinite;
+        }
+
+        @keyframes scrollBounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+                opacity: 0.7;
+            }
+
+            50% {
+                transform: translateY(8px);
+                opacity: 1;
+            }
+        }
+
+        /* Nav link underline */
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #3A2C24;
+            transition: width 0.4s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Mobile menu */
+        .mobile-menu {
+            transform: translateY(-100%);
+            transition: transform 0.6s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        .mobile-menu.open {
+            transform: translateY(0);
+        }
+
+        /* Masonry */
+        .masonry {
+            column-count: 1;
+            column-gap: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .masonry {
+                column-count: 2;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .masonry {
+                column-count: 3;
+            }
+        }
+
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Timeline line */
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: rgba(58, 44, 36, 0.2);
+            transform: translateX(-50%);
+        }
+
+        @media (max-width: 768px) {
+            .timeline-line {
+                left: 1.5rem;
+            }
+        }
+
+        /* Form */
+        .form-field {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(58, 44, 36, 0.3);
+            padding: 0.75rem 0;
+            font-family: 'Fraunces', serif;
+            font-size: 1rem;
+            color: #3A2C24;
+            width: 100%;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-field:focus {
+            border-bottom-color: #36513F;
+        }
+
+        .form-field::placeholder {
+            color: rgba(58, 44, 36, 0.4);
+            font-style: italic;
+        }
+
+        /* Destination hover */
+        .dest-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dest-card .dest-overlay {
+            transition: transform 0.7s ease;
+        }
+
+        .dest-card:hover .dest-overlay {
+            transform: translateY(-8px);
+        }
+
+        .dest-card img {
+            transition: transform 1.4s ease, filter 0.8s ease;
+            filter: saturate(0.85);
+        }
+
+        .dest-card:hover img {
+            transform: scale(1.05);
+            filter: saturate(1);
+        }
+
+        /* Section issue marker */
+        .issue-marker {
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            font-size: 0.65rem;
+            color: rgba(58, 44, 36, 0.55);
+        }
+
+        /* Hero overlay */
+        .hero-overlay {
+            background: linear-gradient(180deg, rgba(58, 44, 36, 0.15) 0%, rgba(58, 44, 36, 0.35) 70%, rgba(58, 44, 36, 0.55) 100%);
+        }
+
+        /* Featured card reading indicator */
+        .reading-bar {
+            height: 2px;
+            background: #36513F;
+            transition: width 0.6s ease;
+        }
+
+        /* Subtle grain texture */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.6;
+        }
+
+        body>* {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Button hover */
+        .btn-ink {
+            position: relative;
+            overflow: hidden;
+            z-index: 0;
+            transition: color 0.4s ease;
+        }
+
+        .btn-ink::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: #36513F;
+            transform: translateY(100%);
+            transition: transform 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+            z-index: -1;
+        }
+
+        .btn-ink:hover {
+            color: #F7F3EC;
+        }
+
+        .btn-ink:hover::before {
+            transform: translateY(0);
+        }
+
+        .btn-line {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-line::after {
+            content: '';
+            display: inline-block;
+            width: 2rem;
+            height: 1px;
+            background: currentColor;
+            transition: width 0.4s ease;
+        }
+
+        .btn-line:hover::after {
+            width: 3rem;
+        }
+
+        /* Gallery image */
+        .gallery-img {
+            overflow: hidden;
+        }
+
+        .gallery-img img {
+            transition: transform 1.4s ease;
+        }
+
+        .gallery-img:hover img {
+            transform: scale(1.06);
+        }
+
+        /* Fade-in for mobile nav */
+        .mobile-menu .nav-item {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .mobile-menu.open .nav-item {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .mobile-menu.open .nav-item:nth-child(1) {
+            transition-delay: 0.1s;
+        }
+
+        .mobile-menu.open .nav-item:nth-child(2) {
+            transition-delay: 0.15s;
+        }
+
+        .mobile-menu.open .nav-item:nth-child(3) {
+            transition-delay: 0.2s;
+        }
+
+        .mobile-menu.open .nav-item:nth-child(4) {
+            transition-delay: 0.25s;
+        }
+
+        .mobile-menu.open .nav-item:nth-child(5) {
+            transition-delay: 0.3s;
+        }
+
+        .mobile-menu.open .nav-item:nth-child(6) {
+            transition-delay: 0.35s;
+        }
+
+        /* Hide scrollbar for horizontal scroll */
+        .hide-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .hide-scroll {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+
+<body class="bg-cream">
+
+    <!-- ================= NAVIGATION ================= -->
+    <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 text-cream" id="mainNav">
+        <div class="max-w-[1600px] mx-auto px-6 lg:px-12 py-5 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3">
+                <span class="block w-[1px] h-6 bg-current transition-colors duration-500"></span>
+                <div>
+                    <div class="text-xl font-display tracking-tight leading-none">Aurelia</div>
+                    <div class="label opacity-70 mt-1">Journal · MMXXVI</div>
+                </div>
+            </a>
+
+            <nav class="hidden lg:flex items-center gap-10">
+                <a href="#about" class="nav-link label">About</a>
+                <a href="#timeline" class="nav-link label">Journey</a>
+                <a href="#stories" class="nav-link label">Stories</a>
+                <a href="#destinations" class="nav-link label">Destinations</a>
+                <a href="#journal" class="nav-link label">Photo Journal</a>
+                <a href="#contact" class="nav-link label">Contact</a>
+            </nav>
+
+            <div class="hidden lg:flex items-center gap-4">
+                <span class="label opacity-70">Vol. XII — Issue 03</span>
+            </div>
+
+            <button id="menuToggle" class="lg:hidden flex flex-col gap-1.5 p-2" aria-label="Open menu">
+                <span class="block w-6 h-[1px] bg-current transition-colors duration-500"></span>
+                <span class="block w-4 h-[1px] bg-current transition-colors duration-500"></span>
+                <span class="block w-6 h-[1px] bg-current transition-colors duration-500"></span>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="mobile-menu fixed inset-0 bg-cream lg:hidden z-40">
+            <div class="px-6 pt-28 pb-12 h-full flex flex-col">
+                <nav class="flex flex-col gap-8">
+                    <a href="#about" class="nav-item heading-lg text-4xl text-brown">About</a>
+                    <a href="#timeline" class="nav-item heading-lg text-4xl text-brown">Journey</a>
+                    <a href="#stories" class="nav-item heading-lg text-4xl text-brown">Stories</a>
+                    <a href="#destinations" class="nav-item heading-lg text-4xl text-brown">Destinations</a>
+                    <a href="#journal" class="nav-item heading-lg text-4xl text-brown">Photo Journal</a>
+                    <a href="#contact" class="nav-item heading-lg text-4xl text-brown">Contact</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- ================= HERO ================= -->
+    <section class="relative min-h-screen flex items-end text-softwhite overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="./assets/hero_mountains_1781366793342.png" alt="Misty Indonesian mountains at dawn"
+                class="w-full h-full object-cover img-editorial" />
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+
+        <!-- Top editorial markers -->
+        <div class="absolute top-0 left-0 right-0 px-6 lg:px-12 pt-28 lg:pt-32 flex justify-between items-start z-10">
+            <div class="flex flex-col gap-2">
+                <span class="label text-softwhite/70">No. 127 · Summer Edition</span>
+                <span class="label text-softwhite/70">Published June 2026</span>
+            </div>
+            <div class="hidden md:flex flex-col gap-2 items-end">
+                <span class="label text-softwhite/70">An Archipelago of Stories</span>
+                <span class="label text-softwhite/70">17,504 Islands Documented</span>
+            </div>
+        </div>
+
+        <!-- Hero content -->
+        <div class="relative z-10 w-full max-w-[1600px] mx-auto px-6 lg:px-12 pb-16 lg:pb-24">
+            <div class="grid grid-cols-12 gap-6 lg:gap-10 items-end">
+
+                <div class="col-span-12 lg:col-span-8" data-aos="fade-up" data-aos-duration="1200">
+                    <span class="label text-softwhite/80 block mb-6 md:mb-8">— The Editor's Journal</span>
+                    <h1
+                        class="heading-xl text-softwhite text-4xl sm:text-5xl md:text-7xl lg:text-8xl xl:text-[8.5rem] leading-[1.1] md:leading-[0.92]">
+                        Stories<br class="hidden md:block">
+                        <span class="italic font-serif font-light">Collected</span> Across<br class="hidden md:block">
+                        Indonesia.
+                    </h1>
+                </div>
+
+                <div class="col-span-12 lg:col-span-4 lg:pl-6 lg:border-l lg:border-softwhite/20" data-aos="fade-up"
+                    data-aos-delay="400" data-aos-duration="1200">
+                    <p class="pull-quote text-softwhite/90 text-xl md:text-2xl mb-6 leading-snug">
+                        "A personal journal documenting journeys, cultures, landscapes, and the quiet stories from every
+                        corner of the archipelago."
+                    </p>
+                    <div class="flex items-center gap-4 mt-8">
+                        <span class="label text-softwhite/70">Words & Photographs by</span>
+                        <span class="font-serif italic text-softwhite text-lg">Aurelia Hartono</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Bottom row -->
+            <div class="mt-16 lg:mt-20 grid grid-cols-12 gap-6 items-end">
+                <div class="col-span-6 md:col-span-3">
+                    <span class="label text-softwhite/60 block mb-2">Origin</span>
+                    <span class="font-serif italic text-softwhite">Java, Indonesia</span>
+                </div>
+                <div class="col-span-6 md:col-span-3">
+                    <span class="label text-softwhite/60 block mb-2">Chapters</span>
+                    <span class="font-serif italic text-softwhite">47 Journeys</span>
+                </div>
+                <div class="col-span-6 md:col-span-3">
+                    <span class="label text-softwhite/60 block mb-2">Focus</span>
+                    <span class="font-serif italic text-softwhite">Culture · Landscape</span>
+                </div>
+                <div class="col-span-6 md:col-span-3 flex justify-start md:justify-end mt-4 md:mt-0">
+                    <div class="scroll-indicator flex flex-col items-start md:items-center gap-3">
+                        <span class="label text-softwhite/70">Scroll</span>
+                        <div class="w-[1px] h-10 bg-softwhite/70 hidden md:block"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ================= INTRO / MASTHEAD ================= -->
+    <section class="py-20 lg:py-32 px-6 lg:px-12 bg-cream">
+        <div class="max-w-[1600px] mx-auto">
+            <div class="grid grid-cols-12 gap-6 lg:gap-10 items-start">
+
+                <div class="col-span-12 lg:col-span-3" data-aos="fade-up">
+                    <span class="issue-marker block mb-4">Issue 03 · Chapter One</span>
+                    <div class="rule mb-4"></div>
+                    <p class="label text-brown/60">An Editorial Note</p>
+                </div>
+
+                <div class="col-span-12 lg:col-span-6" data-aos="fade-up" data-aos-delay="100">
+                    <p class="body-editorial drop-cap">
+                        There is a stillness that settles over you when you watch the first light touch a rice terrace,
+                        or when an elder in a highland village begins to tell a story older than memory itself. For
+                        nearly a decade I have been wandering this archipelago with a notebook, a camera, and no
+                        particular hurry. What follows is what I have carried back with me.
+                    </p>
+                </div>
+
+                <div class="col-span-12 lg:col-span-3 lg:pl-8 lg:border-l lg:border-brown/20" data-aos="fade-up"
+                    data-aos-delay="200">
+                    <p class="font-serif italic text-brown/80 text-lg leading-relaxed">
+                        "I don't travel to collect stamps on a passport. I travel to collect quiet moments — the ones
+                        that change the way I see everything else."
+                    </p>
+                    <div class="mt-6 flex items-center gap-3">
+                        <div class="w-8 h-[1px] bg-brown/40"></div>
+                        <span class="label text-brown/70">From the Editor</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ================= FEATURED STORIES ================= -->
+    <section id="stories" class="py-20 lg:py-32 px-6 lg:px-12 bg-softwhite">
+        <div class="max-w-[1600px] mx-auto">
+
+            <!-- Section header -->
+            <div class="grid grid-cols-12 gap-6 lg:gap-10 mb-16 lg:mb-24 items-end">
+                <div class="col-span-12 lg:col-span-4" data-aos="fade-up">
+                    <span class="issue-marker block mb-4">§ 01 · Featured</span>
+                    <div class="rule-dark mb-6"></div>
+                    <p class="label text-brown/70 mb-2">The Longform</p>
+                    <h2 class="heading-xl text-brown text-5xl md:text-6xl lg:text-7xl">Recent<br><span
+                            class="italic font-serif">Stories</span></h2>
+                </div>
+                <div class="col-span-12 lg:col-span-5 lg:col-start-7" data-aos="fade-up" data-aos-delay="100">
+                    <p class="body-editorial">Three recent pieces from the journal — longform stories that required
+                        patience, repeated visits, and the kind of quiet attention that only unhurried travel allows.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Featured Story 1 (Large) -->
+            <article class="mb-16 lg:mb-24" data-aos="fade-up">
+                <div class="grid grid-cols-12 gap-6 lg:gap-10">
+                    <div class="col-span-12 lg:col-span-7 relative overflow-hidden gallery-img">
+                        <img src="./assets/hero_mountains_1781366793342.png" alt="Hidden village in Flores"
+                            class="w-full h-[420px] lg:h-[640px] object-cover" />
+                        <div
+                            class="absolute top-6 left-6 bg-cream/90 backdrop-blur-sm px-4 py-2 flex items-center gap-3">
+                            <span class="label text-brown">Essay · 18 min</span>
+                            <span class="block w-[1px] h-4 bg-brown/40"></span>
+                            <span class="label text-brown/70">No. 47</span>
+                        </div>
+                    </div>
+
+                    <div class="col-span-12 lg:col-span-5 lg:pl-8 flex flex-col justify-between">
+                        <div>
+                            <span class="eyebrow text-forest block mb-6">Culture · Eastern Indonesia</span>
+                            <h3 class="heading-lg text-brown text-4xl md:text-5xl mb-6">
+                                Exploring the Hidden Villages of <span class="italic font-serif">Flores</span>
+                            </h3>
+                            <div class="rule mb-6"></div>
+                            <p class="body-editorial mb-6">
+                                In the interior highlands of Flores, where the road ends and the paths become narrow and
+                                overgrown, there are villages that have changed remarkably little in the last century. I
+                                spent three weeks with the Ngadha people, learning their ways of weaving, their songs at
+                                dusk, and the peculiar dignity with which they meet strangers.
+                            </p>
+                            <div class="flex items-center gap-4 text-brown/70">
+                                <span class="label">June 04, 2026</span>
+                                <span class="block w-[1px] h-3 bg-brown/40"></span>
+                                <span class="label">18 min read</span>
+                            </div>
+                        </div>
+                        <a href="#" class="btn-line label text-brown mt-8 w-max">Read the Full Story</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Featured Stories 2 & 3 (Side by side) -->
+            <div class="grid grid-cols-12 gap-6 lg:gap-10">
+
+                <!-- Story 2 -->
+                <article class="col-span-12 md:col-span-6 lg:col-span-7" data-aos="fade-up" data-aos-delay="100">
+                    <div class="relative overflow-hidden gallery-img mb-6">
+                        <img src="./assets/lombok_fishermen_1781366816888.png" alt="Fishermen of Lombok at dawn"
+                            class="w-full h-[340px] md:h-[460px] object-cover" />
+                    </div>
+                    <div class="flex items-center gap-4 mb-4">
+                        <span class="eyebrow text-forest">Documentary</span>
+                        <span class="block w-[1px] h-3 bg-brown/40"></span>
+                        <span class="label text-brown/60">12 min · June 2026</span>
+                    </div>
+                    <h3 class="heading-md text-brown text-3xl md:text-4xl mb-4">
+                        A Morning Among the <span class="italic font-serif">Fishermen</span> of Lombok
+                    </h3>
+                    <p class="body-editorial text-brown/80 mb-5">
+                        Before the sun touches the water, the boats of Tanjung Luar slip from the harbor in silence. I
+                        joined three generations of fishermen to witness a ritual economy older than tourism itself.
+                    </p>
+                    <a href="#" class="btn-line label text-brown">Continue Reading</a>
+                </article>
+
+                <!-- Story 3 -->
+                <article class="col-span-12 md:col-span-6 lg:col-span-5 lg:mt-16" data-aos="fade-up"
+                    data-aos-delay="200">
+                    <div class="relative overflow-hidden gallery-img mb-6">
+                        <img src="./assets/sumba_hills_1781366829947.png" alt="Sumba hills at golden hour"
+                            class="w-full h-[340px] md:h-[460px] object-cover" />
+                    </div>
+                    <div class="flex items-center gap-4 mb-4">
+                        <span class="eyebrow text-forest">Place</span>
+                        <span class="block w-[1px] h-3 bg-brown/40"></span>
+                        <span class="label text-brown/60">9 min · May 2026</span>
+                    </div>
+                    <h3 class="heading-md text-brown text-3xl md:text-4xl mb-4">
+                        The Quiet Beauty of <span class="italic font-serif">Sumba's</span> Hills
+                    </h3>
+                    <p class="body-editorial text-brown/80 mb-5">
+                        A meditation on light, silence, and the tall megalithic tombs that rise from the grasslands like
+                        sentences from an unfinished poem.
+                    </p>
+                    <a href="#" class="btn-line label text-brown">Continue Reading</a>
+                </article>
+
+            </div>
+
+            <!-- Archive link -->
+            <div class="mt-20 lg:mt-28 pt-10 border-t border-brown/15 flex items-center justify-between flex-wrap gap-6"
+                data-aos="fade-up">
+                <span class="label text-brown/60">All 47 Stories in the Archive</span>
+                <a href="#" class="btn-line label text-brown">Browse the Full Archive</a>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ================= DESTINATIONS ================= -->
+    <section id="destinations" class="py-20 lg:py-32 px-6 lg:px-12 bg-cream">
+        <div class="max-w-[1600px] mx-auto">
+
+            <div class="grid grid-cols-12 gap-6 lg:gap-10 mb-16 lg:mb-24 items-end">
+                <div class="col-span-12 lg:col-span-5" data-aos="fade-up">
+                    <span class="issue-marker block mb-4">§ 02 · Atlas</span>
+                    <div class="rule-dark mb-6"></div>
+                    <p class="label text-brown/70 mb-2">Places Documented</p>
+                    <h2 class="heading-xl text-brown text-5xl md:text-6xl lg:text-7xl">The<br><span
+                            class="italic font-serif">Archipelago</span></h2>
+                </div>
+                <div class="col-span-12 lg:col-span-5 lg:col-start-7" data-aos="fade-up" data-aos-delay="100">
+                    <p class="body-editorial">
+                        Six islands, each with their own rhythm, language, and light. This is a map of where I've
+                        lingered longest — a small atlas of journeys taken slowly, with notebooks in hand.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Destinations grid (alternating layouts) -->
+            <div class="space-y-12 lg:space-y-20">
+
+                <!-- Bali -->
+                <div class="dest-card grid grid-cols-12 gap-6 lg:gap-10 items-center" data-aos="fade-up">
+                    <div
+                        class="col-span-12 lg:col-span-7 order-2 lg:order-1 relative overflow-hidden gallery-img h-[360px] lg:h-[480px]">
+                        <img src="./assets/bali_terraces_1781366847344.png" alt="Bali rice terraces"
+                            class="w-full h-full object-cover" />
+                        <div class="absolute bottom-6 left-6 right-6 flex justify-between items-end text-softwhite">
+                            <span class="label text-softwhite/80">N° 01</span>
+                            <span class="label text-softwhite/80">8° 20' S · 115° 05' E</span>
+                        </div>
+                    </div>
+                    <div class="col-span-12 lg:col-span-5 order-1 lg:order-2 lg:pl-8">
+                        <span class="eyebrow text-forest block mb-4">The Island of the Gods</span>
+                        <h3 class="heading-lg text-brown text-5xl lg:text-6xl mb-5">Bali</h3>
+                        <p class="body-editorial text-brown/80 mb-6">
+                            Beyond the southern beaches and temple postcards, Bali reveals itself slowly — in the
+                            volcanic slopes of Batur, the quiet of Sidemen, and the morning offerings that appear
+                            without fail on every doorstep.
+                        </p>
+                        <div class="flex flex-wrap gap-x-6 gap-y-2 mb-6">
+                            <span class="label text-brown/60">14 Stories</span>
+                            <span class="label text-brown/60">Since 2019</span>
+                            <span class="label text-brown/60">5 Returns</span>
+                        </div>
+                        <a href="#" class="btn-line label text-brown">Explore Bali</a>
+                    </div>
+                </div>
+
+                <!-- Lombok (reversed) -->
+                <div class="dest-card grid grid-cols-12 gap-6 lg:gap-10 items-center" data-aos="fade-up">
+                    <div class="col-span-12 lg:col-span-5 lg:pr-8 order-1">
+                        <span class="eyebrow text-forest block mb-4">The Quiet Neighbor</span>
+                        <h3 class="heading-lg text-brown text-5xl lg:text-6xl mb-5">Lombok</h3>
+                        <p class="body-editorial text-brown/80 mb-6">
+                            A gentler island than Bali, wilder than Java. Lombok holds its fishing villages and Sasak
+                            culture with a calm pride, and rewards those who stay long enough to learn its rhythms.
+                        </p>
+                        <div class="flex flex-wrap gap-x-6 gap-y-2 mb-6">
+                            <span class="label text-brown/60">7 Stories</span>
+                            <span class="label text-brown/60">Since 2020</span>
+                            <span class="label text-brown/60">3 Returns</span>
+                        </div>
+                        <a href="#" class="btn-line label text-brown">Explore Lombok</a>
+                    </div>
+                    <div
+                        class="col-span-12 lg:col-span-7 order-2 relative overflow-hidden gallery-img h-[360px] lg:h-[480px]">
+                        <img src="./assets/lombok_fishermen_1781366816888.png" alt="Lombok coastline"
+                            class="w-full h-full object-cover" />
+                        <div class="absolute bottom-6 left-6 right-6 flex justify-between items-end text-softwhite">
+                            <span class="label text-softwhite/80">N° 02</span>
+                            <span class="label text-softwhite/80">8° 34' S · 116° 08' E</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Flores (feature layout) -->
+                <div class="dest-card grid grid-cols-12 gap-6 lg:gap-10 items-center" data-aos="fade-up">
+                    <div
+                        class="col-span-12 lg:col-span-7 order-2 lg:order-1 relative overflow-hidden gallery-img h-[360px] lg:h-[480px]">
+                        <img src="./assets/flores_village_1781366804818.png" alt="Flores traditional village"
+                            class="w-full h-full object-cover" />
+                        <div class="absolute bottom-6 left-6 right-6 flex justify-between items-end text-softwhite">
+                            <span class="label text-softwhite/80">N° 03</span>
+                            <span class="label text-softwhite/80">8° 42' S · 121° 55' E</span>
+                        </div>
+                    </div>
+                    <div class="col-span-12 lg:col-span-5 order-1 lg:order-2 lg:pl-8">
+                        <span class="eyebrow text-forest block mb-4">The Flower Island</span>
+                        <h3 class="heading-lg text-brown text-5xl lg:text-6xl mb-5">Flores</h3>
+                        <p class="body-editorial text-brown/80 mb-6">
+                            Volcanic, Catholic, and stubbornly traditional. Flores was the island that changed how I
+                            understood what a "story" could be — woven into cloth, carved into stone, sung before dawn.
+                        </p>
+                        <div class="flex flex-wrap gap-x-6 gap-y-2 mb-6">
+                            <span class="label text-brown/60">11 Stories</span>
+                            <span class="label text-brown/60">Since 2021</span>
+                            <span class="label text-brown/60">4 Returns</span>
+                        </div>
+                        <a href="#" class="btn-line label text-brown">Explore Flores</a>
+                    </div>
+                </div>
+
+                <!-- Sumba (reversed, smaller image pair) -->
+                <div class="dest-card grid grid-cols-12 gap-6 lg:gap-10 items-center" data-aos="fade-up">
+                    <div class="col-span-12 lg:col-span-5 lg:pr-8 order-1">
+                        <span class="eyebrow text-forest block mb-4">The Forgotten Island</span>
+                        <h3 class="heading-lg text-brown text-5xl lg:text-6xl mb-5">Sumba</h3>
+                        <p class="body-editorial text-brown/80 mb-6">
+                            An island that still buries its kings in megalithic tombs at the center of the village.
+                            Sumba taught me patience, the value of silence, and that hospitality is an ancient language.
+                        </p>
+                        <div class="flex flex-wrap gap-x-6 gap-y-2 mb-6">
+                            <span class="label text-brown/60">9 Stories</span>
+                            <span class="label text-brown/60">Since 2022</span>
+                            <span class="label text-brown/60">3 Returns</span>
+                        </div>
+                        <a href="#" class="btn-line label text-brown">Explore Sumba</a>
+                    </div>
+                    <div
+                        class="col-span-12 lg:col-span-7 order-2 relative overflow-hidden gallery-img h-[360px] lg:h-[480px]">
+                        <img src="./assets/sumba_hills_1781366829947.png" alt="Sumba traditional houses"
+                            class="w-full h-full object-cover" />
+                        <div class="absolute bottom-6 left-6 right-6 flex justify-between items-end text-softwhite">
+                            <span class="label text-softwhite/80">N° 04</span>
+                            <span class="label text-softwhite/80">9° 52' S · 119° 27' E</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Raja Ampat (wide feature) -->
+                <div class="dest-card grid grid-cols-12 gap-6 lg:gap-10 items-center" data-aos="fade-up">
+                    <div
+                        class="col-span-12 lg:col-span-8 order-2 lg:order-1 relative overflow-hidden gallery-img h-[360px] lg:h-[540px]">
+                        <img src="./assets/raja_ampat_1781366860848.png" alt="Raja Ampat islands"
+                            class="w-full h-full object-cover" />
+                        <div class="absolute bottom-6 left-6 right-6 flex justify-between items-end text-softwhite">
+                            <span class="label text-softwhite/80">N° 05</span>
+                            <span class="label text-softwhite/80">0° 13' S · 130° 31' E</span>
+                        </div>
+                    </div>
+                    <div class="col-span-12 lg:col-span-4 order-1 lg:order-2 lg:pl-8">
+                        <span class="eyebrow text-forest block mb-4">The Four Kings</span>
+                        <h3 class="heading-lg text-brown text-5xl lg:text-6xl mb-5">Raja Ampat</h3>
+                        <p class="body-editorial text-brown/80 mb-6">
+                            A marine wilderness so vast it rewrites your idea of scale. Here the sea is the real
+                            geography; the islands are merely its punctuation.
+                        </p>
+                        <div class="flex flex-wrap gap-x-6 gap-y-2 mb-6">
+                            <span class="label text-brown/60">4 Stories</span>
+                            <span class="label text-brown/60">Since 2023</span>
+                        </div>
+                        <a href="#" class="btn-line label text-brown">Explore Raja Ampat</a>
+                    </div>
+                </div>
+
+                <!-- Yogyakarta (reversed) -->
+                <div class="dest-card grid grid-cols-12 gap-6 lg:gap-10 items-center" data-aos="fade-up">
+                    <div class="col-span-12 lg:col-span-4 lg:pr-8 order-1">
+                        <span class="eyebrow text-forest block mb-4">The Cultural Heart</span>
+                        <h3 class="heading-lg text-brown text-5xl lg:text-6xl mb-5">Yogyakarta</h3>
+                        <p class="body-editorial text-brown/80 mb-6">
+                            The old court city of Java, where shadow puppetry still moves audiences at midnight and the
+                            volcano is addressed as if it were a royal elder.
+                        </p>
+                        <div class="flex flex-wrap gap-x-6 gap-y-2 mb-6">
+                            <span class="label text-brown/60">8 Stories</span>
+                            <span class="label text-brown/60">Since 2019</span>
+                            <span class="label text-brown/60">6 Returns</span>
+                        </div>
+                        <a href="#" class="btn-line label text-brown">Explore Yogyakarta</a>
+                    </div>
+                    <div
+                        class="col-span-12 lg:col-span-8 order-2 relative overflow-hidden gallery-img h-[360px] lg:h-[540px]">
+                        <img src="./assets/borobudur_1781366874199.png" alt="Borobudur temple Yogyakarta"
+                            class="w-full h-full object-cover" />
+                        <div class="absolute bottom-6 left-6 right-6 flex justify-between items-end text-softwhite">
+                            <span class="label text-softwhite/80">N° 06</span>
+                            <span class="label text-softwhite/80">7° 48' S · 110° 22' E</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ================= PHOTO JOURNAL ================= -->
+    <section id="journal" class="py-20 lg:py-32 px-6 lg:px-12 bg-softwhite">
+        <div class="max-w-[1600px] mx-auto">
+
+            <div class="grid grid-cols-12 gap-6 lg:gap-10 mb-16 lg:mb-24 items-end">
+                <div class="col-span-12 lg:col-span-4" data-aos="fade-up">
+                    <span class="issue-marker block mb-4">§ 03 · Visual Essay</span>
+                    <div class="rule-dark mb-6"></div>
+                    <p class="label text-brown/70 mb-2">From the Camera</p>
+                    <h2 class="heading-xl text-brown text-5xl md:text-6xl lg:text-7xl">The<br><span
+                            class="italic font-serif">Photo Journal</span></h2>
+                </div>
+                <div class="col-span-12 lg:col-span-5 lg:col-start-7" data-aos="fade-up" data-aos-delay="100">
+                    <p class="body-editorial">
+                        Selected images from the field — landscapes that held me still, faces that spoke without words,
+                        and the small documentary moments that don't always make it into the writing.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Masonry gallery -->
+            <div class="masonry">
+
+                <div class="masonry-item gallery-img" data-aos="zoom-in" data-aos-duration="800">
+                    <img src="./assets/hero_mountains_1781366793342.png" alt="Misty mountain" class="w-full h-auto">
+                    <div class="mt-3 flex justify-between items-start">
+                        <span class="label text-brown/70">Mount Rinjani · Lombok</span>
+                        <span class="label text-brown/50">N° 01</span>
+                    </div>
+                </div>
+
+                <div class="masonry-item gallery-img" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="50">
+                    <img src="./assets/flores_village_1781366804818.png" alt="Traditional house" class="w-full h-auto">
+                    <div class="mt-3 flex justify-between items-start">
+                        <span class="label text-brown/70">Ngadha Village · Flores</span>
+                        <span class="label text-brown/50">N° 02</span>
+                    </div>
+                </div>
+
+                <div class="masonry-item gallery-img" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="100">
+                    <img src="./assets/lombok_fishermen_1781366816888.png" alt="Fishermen" class="w-full h-auto">
+                    <div class="mt-3 flex justify-between items-start">
+                        <span class="label text-brown/70">Dawn at Tanjung Luar</span>
+                        <span class="label text-brown/50">N° 03</span>
+                    </div>
+                </div>
+
+                <div class="masonry-item gallery-img" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="150">
+                    <img src="./assets/bali_terraces_1781366847344.png" alt="Rice terraces" class="w-full h-auto">
+                    <div class="mt-3 flex justify-between items-start">
+                        <span class="label text-brown/70">Jatiluwih · Bali</span>
+                        <span class="label text-brown/50">N° 04</span>
+                    </div>
+                </div>
+
+                <div class="masonry-item gallery-img" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="200">
+                    <img src="./assets/sumba_hills_1781366829947.png" alt="Sumba hills" class="w-full h-auto">
+                    <div class="mt-3 flex justify-between items-start">
+                        <span class="label text-brown/70">Grasslands · Sumba</span>
+                        <span class="label text-brown/50">N° 05</span>
+                    </div>
+                </div>
+
+                <div class="masonry-item gallery-img" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="250">
+                    <img src="./assets/ikat_weavers_1781366904417.png" alt="Weaver" class="w-full h-auto">
+                    <div class="mt-3 flex justify-between items-start">
+                        <span class="label text-brown/70">Ikat Weavers</span>
+                        <span class="label text-brown/50">N° 06</span>
+                    </div>
+                </div>
+
+                <div class="masonry-item gallery-img" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="300">
+                    <img src="./assets/raja_ampat_1781366860848.png" alt="Island" class="w-full h-auto">
+                    <div class="mt-3 flex justify-between items-start">
+                        <span class="label text-brown/70">Raja Ampat · Papuan Sea</span>
+                        <span class="label text-brown/50">N° 07</span>
+                    </div>
+                </div>
+
+                <div class="masonry-item gallery-img" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="350">
+                    <img src="./assets/borobudur_1781366874199.png" alt="Temple" class="w-full h-auto">
+                    <div class="mt-3 flex justify-between items-start">
+                        <span class="label text-brown/70">Borobudur · Java</span>
+                        <span class="label text-brown/50">N° 08</span>
+                    </div>
+                </div>
+
+                <div class="masonry-item gallery-img" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="400">
+                    <img src="./assets/highland_market_1781366917444.png" alt="Village" class="w-full h-auto">
+                    <div class="mt-3 flex justify-between items-start">
+                        <span class="label text-brown/70">Highland Market</span>
+                        <span class="label text-brown/50">N° 09</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Gallery footer -->
+            <div class="mt-16 pt-10 border-t border-brown/15 flex items-center justify-between flex-wrap gap-6"
+                data-aos="fade-up">
+                <span class="label text-brown/60">213 Photographs in the Archive</span>
+                <a href="#" class="btn-line label text-brown">View the Full Gallery</a>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ================= ABOUT ================= -->
+    <section id="about" class="py-20 lg:py-32 px-6 lg:px-12 bg-beige">
+        <div class="max-w-[1600px] mx-auto">
+
+            <div class="grid grid-cols-12 gap-6 lg:gap-10 mb-16 lg:mb-24 items-end">
+                <div class="col-span-12 lg:col-span-4" data-aos="fade-up">
+                    <span class="issue-marker block mb-4">§ 04 · Profile</span>
+                    <div class="rule-dark mb-6"></div>
+                    <p class="label text-brown/70 mb-2">The Writer</p>
+                    <h2 class="heading-xl text-brown text-5xl md:text-6xl lg:text-7xl">About<br><span
+                            class="italic font-serif">Aurelia</span></h2>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 gap-6 lg:gap-10">
+
+                <!-- Portrait -->
+                <div class="col-span-12 lg:col-span-5" data-aos="fade-right" data-aos-duration="1000">
+                    <div class="relative overflow-hidden gallery-img h-[540px] lg:h-[720px] frame">
+                        <img src="./assets/aurelia_portrait_1781366886237.png" alt="Aurelia Hartono, travel writer"
+                            class="w-full h-full object-cover" />
+                    </div>
+                    <div class="mt-6 flex items-center justify-between">
+                        <span class="label text-brown/70">Portrait · Yogyakarta, 2024</span>
+                        <span class="label text-brown/50">Photograph by Iwan Setiawan</span>
+                    </div>
+                </div>
+
+                <!-- Bio -->
+                <div class="col-span-12 lg:col-span-6 lg:col-start-7 lg:pt-12" data-aos="fade-left"
+                    data-aos-duration="1000">
+
+                    <h3 class="heading-lg text-brown text-3xl md:text-4xl lg:text-5xl mb-8 leading-tight">
+                        A storyteller from <span class="italic font-serif">Semarang</span>, working slowly between
+                        islands.
+                    </h3>
+
+                    <p class="body-editorial drop-cap mb-6">
+                        Aurelia Hartono has been writing and photographing across Indonesia since 2017, publishing
+                        longform pieces in travel journals, cultural magazines, and a growing personal archive. Her work
+                        is slow, unhurried, and usually returns to the same places again and again.
+                    </p>
+
+                    <p class="body-editorial text-brown/85 mb-6">
+                        She believes the best travel writing is not about destinations but about the small human moments
+                        that happen along the way — a grandmother braiding her hair, a fisherman who remembers your
+                        name, a meal shared on a porch as the rain begins.
+                    </p>
+
+                    <div class="rule my-10"></div>
+
+                    <div class="grid grid-cols-2 gap-6 mb-10">
+                        <div>
+                            <span class="label text-brown/60 block mb-2">Based In</span>
+                            <span class="font-serif italic text-brown text-lg">Yogyakarta, Indonesia</span>
+                        </div>
+                        <div>
+                            <span class="label text-brown/60 block mb-2">Writing Since</span>
+                            <span class="font-serif italic text-brown text-lg">2017</span>
+                        </div>
+                        <div>
+                            <span class="label text-brown/60 block mb-2">Published In</span>
+                            <span class="font-serif italic text-brown text-lg">Cereal, Kinfolk, Monocle</span>
+                        </div>
+                        <div>
+                            <span class="label text-brown/60 block mb-2">Currently</span>
+                            <span class="font-serif italic text-brown text-lg">Working in Sumba</span>
+                        </div>
+                    </div>
+
+                    <div class="p-6 border border-brown/15 bg-cream/50 mb-10">
+                        <p class="pull-quote text-forest text-2xl md:text-3xl mb-4">
+                            "I'm not interested in the Instagram version of a place. I'm interested in the version you
+                            only see if you stay long enough to be offered a second cup of coffee."
+                        </p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-[1px] bg-brown/40"></div>
+                            <span class="label text-brown/70">Aurelia, on her writing practice</span>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#contact" class="btn-ink bg-brown text-cream label px-8 py-4">Get in Touch</a>
+                        <a href="#stories" class="btn-line label text-brown">Read Recent Stories</a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ================= TIMELINE ================= -->
+    <section id="timeline" class="py-20 lg:py-32 px-6 lg:px-12 bg-cream">
+        <div class="max-w-[1600px] mx-auto">
+
+            <div class="grid grid-cols-12 gap-6 lg:gap-10 mb-20 items-end">
+                <div class="col-span-12 lg:col-span-5" data-aos="fade-up">
+                    <span class="issue-marker block mb-4">§ 05 · Chronology</span>
+                    <div class="rule-dark mb-6"></div>
+                    <p class="label text-brown/70 mb-2">A Decade of Journeys</p>
+                    <h2 class="heading-xl text-brown text-5xl md:text-6xl lg:text-7xl">The<br><span
+                            class="italic font-serif">Journey</span></h2>
+                </div>
+                <div class="col-span-12 lg:col-span-5 lg:col-start-7" data-aos="fade-up" data-aos-delay="100">
+                    <p class="body-editorial">
+                        Each chapter of the journal began with a single journey. Here is the quiet chronology of how the
+                        archive came to be.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Timeline -->
+            <div class="relative">
+                <div class="timeline-line hidden md:block"></div>
+
+                <!-- 2019 -->
+                <div class="grid grid-cols-12 gap-6 mb-20 relative" data-aos="fade-up">
+                    <div class="col-span-12 md:col-span-5 md:pr-12 text-right md:mt-8">
+                        <span class="heading-xl text-brown text-6xl lg:text-7xl">2019</span>
+                        <div class="rule mt-4 mb-4 ml-auto w-20"></div>
+                        <h4 class="heading-md text-brown text-2xl mb-3">The First Journey to Bali</h4>
+                        <p class="body-editorial text-brown/80">Two weeks in Ubud, a rented scooter, and a notebook that
+                            wouldn't stop filling up. The year that made everything else possible.</p>
+                    </div>
+                    <div class="hidden md:block col-span-2 relative flex justify-center">
+                        <div class="w-3 h-3 rounded-full bg-forest mt-16 relative z-10"></div>
+                    </div>
+                    <div class="col-span-12 md:col-span-5 md:pl-12 md:mt-8">
+                        <div class="overflow-hidden gallery-img h-[280px]">
+                            <img src="./assets/bali_terraces_1781366847344.png" alt="Bali"
+                                class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2020 -->
+                <div class="grid grid-cols-12 gap-6 mb-20 relative" data-aos="fade-up">
+                    <div class="col-span-12 md:col-span-5 md:pr-12 md:mt-8 md:order-3">
+                        <div class="overflow-hidden gallery-img h-[280px]">
+                            <img src="./assets/lombok_fishermen_1781366816888.png" alt="Lombok"
+                                class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                    <div class="hidden md:block col-span-2 relative flex justify-center md:order-2">
+                        <div class="w-3 h-3 rounded-full bg-forest mt-16 relative z-10"></div>
+                    </div>
+                    <div class="col-span-12 md:col-span-5 md:pl-12 text-left md:mt-8 md:order-1">
+                        <span class="heading-xl text-brown text-6xl lg:text-7xl">2020</span>
+                        <div class="rule mt-4 mb-4 w-20"></div>
+                        <h4 class="heading-md text-brown text-2xl mb-3">Exploring Eastern Indonesia</h4>
+                        <p class="body-editorial text-brown/80">When the world closed down, I turned east — to Lombok,
+                            Sumbawa, and the long quiet of islands less traveled.</p>
+                    </div>
+                </div>
+
+                <!-- 2021 -->
+                <div class="grid grid-cols-12 gap-6 mb-20 relative" data-aos="fade-up">
+                    <div class="col-span-12 md:col-span-5 md:pr-12 text-right md:mt-8">
+                        <span class="heading-xl text-brown text-6xl lg:text-7xl">2021</span>
+                        <div class="rule mt-4 mb-4 ml-auto w-20"></div>
+                        <h4 class="heading-md text-brown text-2xl mb-3">Documentary Project in Flores</h4>
+                        <p class="body-editorial text-brown/80">Four months documenting the Ngadha and Lio peoples. The
+                            project that taught me everything I now know about ethical travel photography.</p>
+                    </div>
+                    <div class="hidden md:block col-span-2 relative flex justify-center">
+                        <div class="w-3 h-3 rounded-full bg-forest mt-16 relative z-10"></div>
+                    </div>
+                    <div class="col-span-12 md:col-span-5 md:pl-12 md:mt-8">
+                        <div class="overflow-hidden gallery-img h-[280px]">
+                            <img src="./assets/flores_village_1781366804818.png" alt="Flores"
+                                class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2022 -->
+                <div class="grid grid-cols-12 gap-6 mb-20 relative" data-aos="fade-up">
+                    <div class="col-span-12 md:col-span-5 md:pr-12 md:mt-8 md:order-3">
+                        <div class="overflow-hidden gallery-img h-[280px]">
+                            <img src="./assets/sumba_hills_1781366829947.png" alt="Sumba"
+                                class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                    <div class="hidden md:block col-span-2 relative flex justify-center md:order-2">
+                        <div class="w-3 h-3 rounded-full bg-forest mt-16 relative z-10"></div>
+                    </div>
+                    <div class="col-span-12 md:col-span-5 md:pl-12 text-left md:mt-8 md:order-1">
+                        <span class="heading-xl text-brown text-6xl lg:text-7xl">2022</span>
+                        <div class="rule mt-4 mb-4 w-20"></div>
+                        <h4 class="heading-md text-brown text-2xl mb-3">Cultural Stories of Sumba</h4>
+                        <p class="body-editorial text-brown/80">A year living between three villages in East Sumba,
+                            learning Marapu traditions and the long art of patient listening.</p>
+                    </div>
+                </div>
+
+                <!-- 2023 -->
+                <div class="grid grid-cols-12 gap-6 mb-20 relative" data-aos="fade-up">
+                    <div class="col-span-12 md:col-span-5 md:pr-12 text-right md:mt-8">
+                        <span class="heading-xl text-brown text-6xl lg:text-7xl">2023</span>
+                        <div class="rule mt-4 mb-4 ml-auto w-20"></div>
+                        <h4 class="heading-md text-brown text-2xl mb-3">Hidden Islands Expedition</h4>
+                        <p class="body-editorial text-brown/80">An expedition through Raja Ampat and the Banda Sea — a
+                            collaboration with a marine conservation foundation.</p>
+                    </div>
+                    <div class="hidden md:block col-span-2 relative flex justify-center">
+                        <div class="w-3 h-3 rounded-full bg-forest mt-16 relative z-10"></div>
+                    </div>
+                    <div class="col-span-12 md:col-span-5 md:pl-12 md:mt-8">
+                        <div class="overflow-hidden gallery-img h-[280px]">
+                            <img src="./assets/raja_ampat_1781366860848.png" alt="Raja Ampat"
+                                class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2024 -->
+                <div class="grid grid-cols-12 gap-6 relative" data-aos="fade-up">
+                    <div class="col-span-12 md:col-span-5 md:pr-12 md:mt-8 md:order-3">
+                        <div class="overflow-hidden gallery-img h-[280px]">
+                            <img src="./assets/borobudur_1781366874199.png" alt="Yogyakarta"
+                                class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                    <div class="hidden md:block col-span-2 relative flex justify-center md:order-2">
+                        <div class="w-3 h-3 rounded-full bg-forest mt-16 relative z-10"></div>
+                    </div>
+                    <div class="col-span-12 md:col-span-5 md:pl-12 text-left md:mt-8 md:order-1">
+                        <span class="heading-xl text-brown text-6xl lg:text-7xl">2024</span>
+                        <div class="rule mt-4 mb-4 w-20"></div>
+                        <h4 class="heading-md text-brown text-2xl mb-3">The Indonesia Travel Archive</h4>
+                        <p class="body-editorial text-brown/80">The journal is published as a living archive — a
+                            permanent record of seven years spent slowly learning this country.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ================= NEWSLETTER ================= -->
+    <section class="py-24 lg:py-40 px-6 lg:px-12 bg-forest text-cream relative overflow-hidden">
+        <div class="absolute top-6 left-6 lg:top-12 lg:left-12 z-10">
+            <span class="issue-marker text-cream/50">§ 06 · Correspondence</span>
+        </div>
+
+        <div class="max-w-[1400px] mx-auto relative z-10">
+            <div class="grid grid-cols-12 gap-6 lg:gap-10 items-center">
+
+                <div class="col-span-12 lg:col-span-7" data-aos="fade-up">
+                    <span class="label text-cream/70 block mb-6">— Monthly Letters</span>
+                    <h2 class="heading-xl text-cream text-4xl sm:text-5xl md:text-6xl lg:text-8xl leading-[1.1] md:leading-[0.95]">
+                        Receive<br class="hidden md:block">
+                        <span class="italic font-serif">New Stories</span><br class="hidden md:block">
+                        First.
+                    </h2>
+                    <p class="body-editorial text-cream/85 mt-8 max-w-lg text-lg">
+                        Once a month, a letter from wherever I happen to be — a new story, a handful of photographs, and
+                        a list of books, music, and small recommendations. No spam. No promotions. Just a letter.
+                    </p>
+                </div>
+
+                <div class="col-span-12 lg:col-span-5 lg:pl-8 mt-12 lg:mt-0" data-aos="fade-up" data-aos-delay="200">
+                    <form class="space-y-6"
+                        onsubmit="event.preventDefault(); this.querySelector('button').innerText='Subscribed ✓';">
+                        <div>
+                            <label class="label text-cream/70 block mb-3">Your Name</label>
+                            <input type="text" required
+                                class="form-field !border-cream/40 !text-cream placeholder:!text-cream/50"
+                                placeholder="How should I address you?">
+                        </div>
+                        <div>
+                            <label class="label text-cream/70 block mb-3">Email Address</label>
+                            <input type="email" required
+                                class="form-field !border-cream/40 !text-cream placeholder:!text-cream/50"
+                                placeholder="your@email.com">
+                        </div>
+                        <button type="submit" class="btn-ink w-full bg-cream text-forest label py-5 mt-4">
+                            Subscribe to the Letter
+                        </button>
+                        <p class="text-xs text-cream/50 leading-relaxed mt-4">
+                            Approximately 2,300 readers. Delivered on the first Sunday of each month. Unsubscribe any
+                            time.
+                        </p>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ================= CONTACT ================= -->
+    <section id="contact" class="py-20 lg:py-32 px-6 lg:px-12 bg-softwhite">
+        <div class="max-w-[1600px] mx-auto">
+
+            <div class="grid grid-cols-12 gap-6 lg:gap-10 mb-16 lg:mb-24 items-end">
+                <div class="col-span-12 lg:col-span-5" data-aos="fade-up">
+                    <span class="issue-marker block mb-4">§ 07 · Correspondence</span>
+                    <div class="rule-dark mb-6"></div>
+                    <p class="label text-brown/70 mb-2">Get In Touch</p>
+                    <h2 class="heading-xl text-brown text-5xl md:text-6xl lg:text-7xl">Let's<br><span
+                            class="italic font-serif">Begin</span><br>a Story.</h2>
+                </div>
+                <div class="col-span-12 lg:col-span-5 lg:col-start-7" data-aos="fade-up" data-aos-delay="100">
+                    <p class="body-editorial">
+                        For collaborations, media inquiries, brand partnerships, commissioned travel projects, or simply
+                        to say hello — I read every message personally. Replies within a week, usually less.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 gap-6 lg:gap-10">
+
+                <!-- Contact info -->
+                <div class="col-span-12 lg:col-span-5 space-y-10" data-aos="fade-up">
+
+                    <div class="pb-8 border-b border-brown/15">
+                        <span class="label text-brown/60 block mb-3">General Enquiries</span>
+                        <a href="mailto:hello@aureliajournal.com"
+                            class="heading-md text-brown text-xl sm:text-2xl lg:text-3xl hover:text-forest transition-colors break-words block">hello@aureliajournal.com</a>
+                    </div>
+
+                    <div class="pb-8 border-b border-brown/15">
+                        <span class="label text-brown/60 block mb-3">Press & Media</span>
+                        <a href="mailto:press@aureliajournal.com"
+                            class="heading-md text-brown text-xl sm:text-2xl lg:text-3xl hover:text-forest transition-colors break-words block">press@aureliajournal.com</a>
+                    </div>
+
+                    <div class="pb-8 border-b border-brown/15">
+                        <span class="label text-brown/60 block mb-3">Brand Collaborations</span>
+                        <a href="mailto:studio@aureliajournal.com"
+                            class="heading-md text-brown text-xl sm:text-2xl lg:text-3xl hover:text-forest transition-colors break-words block">studio@aureliajournal.com</a>
+                    </div>
+
+                    <div class="pb-8 border-b border-brown/15">
+                        <span class="label text-brown/60 block mb-3">Based In</span>
+                        <span class="heading-md text-brown text-2xl lg:text-3xl">Yogyakarta, Indonesia</span>
+                    </div>
+
+                    <div>
+                        <span class="label text-brown/60 block mb-4">Elsewhere</span>
+                        <div class="flex flex-wrap gap-6">
+                            <a href="#" class="label text-brown hover:text-forest transition-colors">Instagram</a>
+                            <a href="#" class="label text-brown hover:text-forest transition-colors">Are.na</a>
+                            <a href="#" class="label text-brown hover:text-forest transition-colors">Medium</a>
+                            <a href="#" class="label text-brown hover:text-forest transition-colors">Substack</a>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Form -->
+                <div class="col-span-12 lg:col-span-6 lg:col-start-7" data-aos="fade-up" data-aos-delay="100">
+                    <form class="space-y-8"
+                        onsubmit="event.preventDefault(); this.querySelector('button').innerText='Message Sent ✓'; this.reset();">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="label text-brown/70 block mb-2">Your Name</label>
+                                <input type="text" required class="form-field" placeholder="Full name">
+                            </div>
+                            <div>
+                                <label class="label text-brown/70 block mb-2">Email</label>
+                                <input type="email" required class="form-field" placeholder="your@email.com">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="label text-brown/70 block mb-2">This Is About</label>
+                            <select class="form-field">
+                                <option>A collaboration or partnership</option>
+                                <option>A press or media enquiry</option>
+                                <option>A commissioned travel project</option>
+                                <option>A licensing question</option>
+                                <option>Just saying hello</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="label text-brown/70 block mb-2">Your Message</label>
+                            <textarea rows="5" required class="form-field resize-none"
+                                placeholder="Tell me a little about what you have in mind..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-ink bg-brown text-cream label px-10 py-5 w-full md:w-auto">
+                            Send Your Message
+                        </button>
+
+                        <p class="text-xs text-brown/50 leading-relaxed mt-4">
+                            By sending a message you agree to being replied to personally. All enquiries are read; most
+                            are answered within seven days.
+                        </p>
+                    </form>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-brown text-cream py-20 lg:py-28 px-6 lg:px-12">
+        <div class="max-w-[1600px] mx-auto">
+
+            <!-- Top footer -->
+            <div class="grid grid-cols-12 gap-6 lg:gap-10 mb-16 lg:mb-24">
+
+                <div class="col-span-12 lg:col-span-5" data-aos="fade-up">
+                    <div class="flex items-center gap-3 mb-8">
+                        <span class="block w-[1px] h-8 bg-cream"></span>
+                        <div>
+                            <div class="text-3xl font-display tracking-tight leading-none">Aurelia</div>
+                            <div class="label text-cream/60 mt-2">Journal · Since 2017</div>
+                        </div>
+                    </div>
+                    <p class="body-editorial text-cream/80 max-w-md">
+                        A personal travel journal documenting journeys, cultures, and the quiet stories that unfold when
+                        you stay long enough to listen.
+                    </p>
+                </div>
+
+                <div class="col-span-6 md:col-span-3 lg:col-span-2" data-aos="fade-up" data-aos-delay="100">
+                    <span class="label text-cream/50 block mb-5">Journal</span>
+                    <ul class="space-y-3">
+                        <li><a href="#stories"
+                                class="font-serif italic text-cream hover:text-beige transition-colors">Stories</a></li>
+                        <li><a href="#journal"
+                                class="font-serif italic text-cream hover:text-beige transition-colors">Photo
+                                Journal</a></li>
+                        <li><a href="#destinations"
+                                class="font-serif italic text-cream hover:text-beige transition-colors">Destinations</a>
+                        </li>
+                        <li><a href="#timeline"
+                                class="font-serif italic text-cream hover:text-beige transition-colors">The Journey</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="col-span-6 md:col-span-3 lg:col-span-2" data-aos="fade-up" data-aos-delay="150">
+                    <span class="label text-cream/50 block mb-5">About</span>
+                    <ul class="space-y-3">
+                        <li><a href="#about"
+                                class="font-serif italic text-cream hover:text-beige transition-colors">Aurelia</a></li>
+                        <li><a href="#" class="font-serif italic text-cream hover:text-beige transition-colors">The
+                                Practice</a></li>
+                        <li><a href="#"
+                                class="font-serif italic text-cream hover:text-beige transition-colors">Publications</a>
+                        </li>
+                        <li><a href="#contact"
+                                class="font-serif italic text-cream hover:text-beige transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-span-12 md:col-span-6 lg:col-span-3" data-aos="fade-up" data-aos-delay="200">
+                    <span class="label text-cream/50 block mb-5">The Monthly Letter</span>
+                    <p class="font-serif italic text-cream/80 mb-4">One story, one Sunday, each month.</p>
+                    <form class="flex" onsubmit="event.preventDefault(); this.querySelector('button').innerText='✓';">
+                        <input type="email" required placeholder="your@email.com"
+                            class="form-field !border-cream/30 !text-cream placeholder:!text-cream/50 flex-1">
+                        <button type="submit"
+                            class="label text-cream bg-forest px-5 whitespace-nowrap hover:bg-beige hover:text-brown transition-all">Subscribe</button>
+                    </form>
+                </div>
+
+            </div>
+
+            <!-- Bottom footer -->
+            <div class="pt-10 border-t border-cream/15">
+                <div class="grid grid-cols-12 gap-6 items-center">
+
+                    <div class="col-span-12 md:col-span-4">
+                        <p class="text-xs text-cream/60">© 2026 Aurelia Journal. All rights reserved.</p>
+                        <p class="text-xs text-cream/40 mt-1">Written and photographed across Indonesia.</p>
+                    </div>
+
+                    <div class="col-span-12 md:col-span-4 flex flex-wrap gap-x-6 gap-y-2">
+                        <a href="#" class="label text-cream/70 hover:text-cream transition-colors">Instagram</a>
+                        <a href="#" class="label text-cream/70 hover:text-cream transition-colors">Are.na</a>
+                        <a href="#" class="label text-cream/70 hover:text-cream transition-colors">Medium</a>
+                        <a href="#" class="label text-cream/70 hover:text-cream transition-colors">Substack</a>
+                    </div>
+
+                    <div class="col-span-12 md:col-span-4 flex md:justify-end">
+                        <span class="text-xs text-cream/50">Vol. XII · Issue 03 · June MMXXVI</span>
+                    </div>
+
+                </div>
+
+                <!-- Large closing wordmark -->
+                <div class="mt-20 lg:mt-28 overflow-hidden">
+                    <h3 class="font-display text-[18vw] lg:text-[14vw] leading-[0.85] text-cream/90 tracking-tight">
+                        Aurelia<span class="italic font-serif">.</span>
+                    </h3>
+                </div>
+
+            </div>
+
+        </div>
+    </footer>
+
+
+    <!-- ================= SCRIPTS ================= -->
+    <script>
+        // AOS init
+        AOS.init({
+            duration: 900,
+            easing: 'ease-out-cubic',
+            once: true,
+            offset: 80,
+            delay: 0,
+        });
+
+        // Mobile menu
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('open');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+        });
+
+        // Nav background on scroll
+        const mainNav = document.getElementById('mainNav');
+        const heroSection = document.querySelector('section');
+        const onScroll = () => {
+            const scrolled = window.scrollY;
+            const heroHeight = heroSection.offsetHeight - 120;
+            if (scrolled > heroHeight) {
+                mainNav.style.backgroundColor = 'rgba(247, 243, 236, 0.96)';
+                mainNav.style.backdropFilter = 'blur(8px)';
+                mainNav.style.borderBottom = '1px solid rgba(58, 44, 36, 0.08)';
+                mainNav.classList.remove('text-cream');
+                mainNav.classList.add('text-brown');
+            } else {
+                mainNav.style.backgroundColor = 'transparent';
+                mainNav.style.backdropFilter = 'none';
+                mainNav.style.borderBottom = '1px solid transparent';
+                mainNav.classList.add('text-cream');
+                mainNav.classList.remove('text-brown');
+            }
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+    </script>
+
+</body>
+
+</html>
