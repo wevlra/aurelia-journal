@@ -82,7 +82,7 @@
 
     <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 text-cream" id="mainNav">
         <div class="max-w-[1600px] mx-auto px-6 lg:px-12 py-5 flex items-center justify-between">
-            <a href="#" class="flex items-center gap-3">
+            <a href="#hero" class="flex items-center gap-3">
                 <span class="block w-[1px] h-6 bg-current transition-colors duration-500"></span>
                 <div>
                     <div class="text-xl font-display tracking-tight leading-none">Aurelia</div>
@@ -118,30 +118,67 @@
                 <span class="block w-6 h-[1px] bg-current transition-colors duration-500"></span>
             </button>
         </div>
-
-        <div id="mobileMenu"
-            class="group -translate-y-full transition-transform duration-[600ms] ease-[cubic-bezier(0.77,0,0.175,1)] fixed inset-0 bg-cream lg:hidden z-40">
-            <div class="px-6 pt-28 pb-12 h-full flex flex-col">
-                <nav class="flex flex-col gap-8">
-                    <a href="#about"
-                        class="group-[.open]:delay-100 opacity-0 translate-y-[20px] transition-all duration-500 ease-out group-[.open]:opacity-100 group-[.open]:translate-y-0 font-display font-medium leading-[1.05] tracking-[-0.015em] text-4xl text-brown">About</a>
-                    <a href="#timeline"
-                        class="group-[.open]:delay-150 opacity-0 translate-y-[20px] transition-all duration-500 ease-out group-[.open]:opacity-100 group-[.open]:translate-y-0 font-display font-medium leading-[1.05] tracking-[-0.015em] text-4xl text-brown">Journey</a>
-                    <a href="#stories"
-                        class="group-[.open]:delay-200 opacity-0 translate-y-[20px] transition-all duration-500 ease-out group-[.open]:opacity-100 group-[.open]:translate-y-0 font-display font-medium leading-[1.05] tracking-[-0.015em] text-4xl text-brown">Stories</a>
-                    <a href="#destinations"
-                        class="group-[.open]:delay-[250ms] opacity-0 translate-y-[20px] transition-all duration-500 ease-out group-[.open]:opacity-100 group-[.open]:translate-y-0 font-display font-medium leading-[1.05] tracking-[-0.015em] text-4xl text-brown">Destinations</a>
-                    <a href="#journal"
-                        class="group-[.open]:delay-300 opacity-0 translate-y-[20px] transition-all duration-500 ease-out group-[.open]:opacity-100 group-[.open]:translate-y-0 font-display font-medium leading-[1.05] tracking-[-0.015em] text-4xl text-brown">Photo
-                        Journal</a>
-                    <a href="#contact"
-                        class="group-[.open]:delay-[350ms] opacity-0 translate-y-[20px] transition-all duration-500 ease-out group-[.open]:opacity-100 group-[.open]:translate-y-0 font-display font-medium leading-[1.05] tracking-[-0.015em] text-4xl text-brown">Contact</a>
-                </nav>
-            </div>
-        </div>
     </header>
 
-    <section class="relative z-[2] min-h-screen flex items-end text-softwhite overflow-hidden">
+    <div id="mobileMenu"
+        class="group -translate-y-full [&.open]:translate-y-0 transition-transform duration-[600ms] ease-[cubic-bezier(0.77,0,0.175,1)] fixed inset-0 bg-cream lg:hidden z-[60] overflow-y-auto">
+        <div
+            class="px-6 py-6 flex justify-between items-center border-b border-brown/10 group-[.open]:opacity-100 opacity-0 transition-opacity duration-700 delay-300">
+                <div class="text-xl font-display tracking-tight leading-none text-brown">Aurelia</div>
+                <button id="closeMenu" class="p-2 -mr-2 flex flex-col justify-center items-center w-8 h-8"
+                    aria-label="Close menu">
+                    <span class="block w-6 h-[1px] bg-brown transform rotate-45 translate-y-[0.5px]"></span>
+                    <span class="block w-6 h-[1px] bg-brown transform -rotate-45 -translate-y-[0.5px]"></span>
+                </button>
+            </div>
+            <div class="px-6 pt-10 pb-12 min-h-[calc(100%-80px)] flex flex-col justify-between">
+                <nav class="flex flex-col gap-6">
+                    <a href="#about"
+                        class="group-[.open]:delay-100 opacity-0 translate-y-[20px] transition-all duration-500 ease-out group-[.open]:opacity-100 group-[.open]:translate-y-0 font-display font-medium text-4xl text-brown border-b border-brown/10 pb-4 flex justify-between items-center">
+                        About <span
+                            class="font-sans font-normal tracking-[0.2em] text-[0.65rem] uppercase text-brown/40">01</span>
+                    </a>
+                    <a href="#timeline"
+                        class="group-[.open]:delay-150 opacity-0 translate-y-[20px] transition-all duration-500 ease-out group-[.open]:opacity-100 group-[.open]:translate-y-0 font-display font-medium text-4xl text-brown border-b border-brown/10 pb-4 flex justify-between items-center">
+                        Journey <span
+                            class="font-sans font-normal tracking-[0.2em] text-[0.65rem] uppercase text-brown/40">02</span>
+                    </a>
+                    <a href="#stories"
+                        class="group-[.open]:delay-200 opacity-0 translate-y-[20px] transition-all duration-500 ease-out group-[.open]:opacity-100 group-[.open]:translate-y-0 font-display font-medium text-4xl text-brown border-b border-brown/10 pb-4 flex justify-between items-center">
+                        Stories <span
+                            class="font-sans font-normal tracking-[0.2em] text-[0.65rem] uppercase text-brown/40">03</span>
+                    </a>
+                    <a href="#destinations"
+                        class="group-[.open]:delay-[250ms] opacity-0 translate-y-[20px] transition-all duration-500 ease-out group-[.open]:opacity-100 group-[.open]:translate-y-0 font-display font-medium text-4xl text-brown border-b border-brown/10 pb-4 flex justify-between items-center">
+                        Destinations <span
+                            class="font-sans font-normal tracking-[0.2em] text-[0.65rem] uppercase text-brown/40">04</span>
+                    </a>
+                    <a href="#journal"
+                        class="group-[.open]:delay-300 opacity-0 translate-y-[20px] transition-all duration-500 ease-out group-[.open]:opacity-100 group-[.open]:translate-y-0 font-display font-medium text-4xl text-brown border-b border-brown/10 pb-4 flex justify-between items-center">
+                        Photo Journal <span
+                            class="font-sans font-normal tracking-[0.2em] text-[0.65rem] uppercase text-brown/40">05</span>
+                    </a>
+                    <a href="#contact"
+                        class="group-[.open]:delay-[350ms] opacity-0 translate-y-[20px] transition-all duration-500 ease-out group-[.open]:opacity-100 group-[.open]:translate-y-0 font-display font-medium text-4xl text-brown border-b border-brown/10 pb-4 flex justify-between items-center">
+                        Contact <span
+                            class="font-sans font-normal tracking-[0.2em] text-[0.65rem] uppercase text-brown/40">06</span>
+                    </a>
+                </nav>
+                <div
+                    class="mt-12 group-[.open]:delay-500 opacity-0 transition-opacity duration-700 group-[.open]:opacity-100 flex flex-col gap-4">
+                    <span class="font-sans font-normal tracking-[0.15em] uppercase text-[0.68rem] text-brown/50">Aurelia
+                        Journal · MMXXVI</span>
+                    <div class="flex gap-6">
+                        <a href="#"
+                            class="font-sans font-normal tracking-[0.15em] uppercase text-[0.68rem] text-brown hover:text-forest transition-colors">Instagram</a>
+                        <a href="#"
+                            class="font-sans font-normal tracking-[0.15em] uppercase text-[0.68rem] text-brown hover:text-forest transition-colors">Are.na</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    <section id="hero" class="relative z-[2] min-h-screen flex items-end text-softwhite overflow-hidden">
         <div class="absolute inset-0">
             <img src="./assets/hero_mountains_1781366793342.png" alt="Misty Indonesian mountains at dawn"
                 class="w-full h-full object-cover transition-all duration-[1200ms] ease-in-out saturate-[0.92] contrast-[1.02] hover:saturate-100 hover:contrast-[1.05] hover:scale-[1.02] transition-transform duration-[1400ms] ease-in-out group-hover:scale-[1.06]" />
@@ -1442,10 +1479,16 @@
         });
 
         const menuToggle = document.getElementById('menuToggle');
+        const closeMenu = document.getElementById('closeMenu');
         const mobileMenu = document.getElementById('mobileMenu');
         menuToggle.addEventListener('click', () => {
             mobileMenu.classList.toggle('open');
         });
+        if (closeMenu) {
+            closeMenu.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+            });
+        }
         mobileMenu.querySelectorAll('a').forEach(link => {
             link.addEventListener('click', () => mobileMenu.classList.remove('open'));
         });
